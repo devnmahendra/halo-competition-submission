@@ -1,80 +1,73 @@
-# Halo Competition Submission
+# Halo Competition Submission — CloudOps Diagnostic Intelligence (CDI)
 
-> A reproducible, measurable and technically validated submission for the WhiteCircle Halo Competition 2026.
+> Staging scaffold for a reproducible Halo Competition 2026 **post-training** project.  
+> Vertical slice: **CrashLoopBackOff only**. No training results claimed in this README.
 
 ## 1. Project Overview
 
 | Field | Details |
 |---|---|
-| Project Name | [Project Name] |
+| Project Name | CloudOps Diagnostic Intelligence (CDI) |
 | Competition | Halo Competition 2026 |
-| Track | [Optimization / Fine-tuning / Partner] |
-| Team | [Team Name] |
-| Status | In Development |
-| Repository | [GitHub Repository URL] |
-| Model | [HuggingFace Model URL] |
-| Dataset | [HuggingFace Dataset URL] |
+| Track | Post-training (`ft-*`) — **recommended `ft-hf` (pending human confirmation)** |
+| Team | TBD |
+| Status | SETUP / scaffold — not SETUP_VERIFIED on official Halo tree |
+| Repository | https://github.com/devnmahendra/halo-competition-submission |
+| Model | TBD (not published) |
+| Dataset | TBD (not published; `data/` empty of incidents) |
 
 ### Problem Statement
 
-[Describe the technical problem your project addresses.]
+Cloud operators facing Kubernetes **CrashLoopBackOff** need investigations that ground root-cause claims in operational evidence, separate facts from inferences, surface unknowns, and propose only safe read-only next steps.
 
 ### Proposed Solution
 
-[Explain your approach, implementation and the value it creates.]
+Fine-tune a Halo-supported Hub model (default recommendation: Qwen3 LoRA/QLoRA under `ft-hf`) to emit a structured diagnostic report for CrashLoopBackOff bundles. Official Halo submission artifacts (`competition/submission.yaml`, `base_commit`, public fork + App) must live in the Halo work tree from `competition/setup.sh`; this repository is a CDI project scaffold and mirror target.
 
 ## 2. Key Contributions
 
-- **Technical Innovation:** [What makes your approach unique?]
-- **Performance:** [Measured improvement over baseline.]
-- **Reproducibility:** Complete execution workflow.
-- **Evaluation:** Documented methodology and measurable results.
-- **Open Artifacts:** Public model and dataset repositories.
+- **Technical Innovation:** Structured CloudOps diagnostics (facts / inferences / hypotheses / unknowns) with evidence references.
+- **Performance:** Not measured yet — baseline and fine-tuned scores intentionally left TBD.
+- **Reproducibility:** `reproduce.sh` validates schema stubs only until training/eval exist.
+- **Evaluation:** Acceptance criteria stubs in `evals/acceptance_crashloop.yaml` (unmeasured).
+- **Open Artifacts:** None published yet (policy: human approval before HF push).
 
 ## 3. System Architecture
 
 ```text
-                 INPUT
-                   |
-                   v
-             Data Pipeline
-                   |
-                   v
-             Preprocessing
-                   |
-                   v
-             Core System
-                   |
-          +--------+--------+
-          |                 |
-          v                 v
-     Optimization       Training
-          |                 |
-          +--------+--------+
-                   |
-                   v
-               Evaluation
-                   |
-                   v
-             Results / Metrics
+          CrashLoopBackOff evidence bundle
+                        |
+                        v
+                 CDI prompt + schema
+                        |
+                        v
+              Base or fine-tuned model
+                        |
+                        v
+            DiagnosticReport (structured)
+                        |
+          +-------------+-------------+
+          |             |             |
+          v             v             v
+     Acceptance     Evidence      Independent
+      criteria      grounding      verification
 ```
 
-[Replace this conceptual architecture with your actual implementation.]
+Halo SFT/LoRA training runs only from the official private Halo checkout — not from this SETUP stage.
 
 ## 4. Repository Structure
 
 ```text
 halo-competition-submission/
-├── .github/
-├── configs/
-├── data/
-├── src/
-├── scripts/
-├── evals/
-├── trajectories/
-├── benchmarks/
+├── configs/                 # CDI-local config stubs (not Halo recipes yet)
+├── data/                    # Empty of incidents; see data/README.md
+├── src/cdi/                 # Schema + prompt stubs
+├── scripts/                 # Schema smoke checks
+├── evals/                   # Acceptance criteria stubs
+├── trajectories/            # Placeholder for sanitized agent sessions
+├── benchmarks/              # Placeholder for future measurements
 ├── tests/
-├── docs/
+├── docs/                    # CrashLoopBackOff scope + setup status
 ├── reproduce.sh
 ├── requirements.txt
 ├── pyproject.toml
@@ -87,89 +80,72 @@ halo-competition-submission/
 
 ### Baseline
 
-[Describe the original implementation and its limitations.]
+Original-model baseline on held-out CrashLoopBackOff eval — **not run**. Numbers will be recorded only after a real eval.
 
 ### Proposed Method
 
-[Describe your implementation and the technical changes.]
+SFT (LoRA or QLoRA) via Halo on legitimate CrashLoopBackOff diagnostic examples, preserving train/eval split hygiene.
 
 ### Optimization / Training Strategy
 
-[Explain the algorithms, techniques, configurations and design decisions.]
+Pending human confirmation of track (`ft-hf` recommended), base model Hub ID, and GPU path (Hopper/Blackwell via Modal, HuggingFace Jobs, or own hardware). **No `whitehalo launch` in SETUP.**
 
 ### Reproducibility
 
-All experiments use documented configurations and versioned dependencies.
+Documented configs and versioned dependencies will accompany training. Until then, `bash reproduce.sh` only checks environment/schema stubs.
 
 ## 6. Environment Requirements
 
 | Component | Version / Specification |
 |---|---|
-| Python | [Version] |
-| PyTorch | [Version] |
-| CUDA / ROCm | [Version] |
-| GPU | [GPU Model] |
-| Operating System | [OS] |
-| Dependencies | requirements.txt |
+| Python | >= 3.12 |
+| PyTorch | Provided by Halo image when training (not installed here) |
+| CUDA / ROCm | Halo-supported Hopper/Blackwell hosts |
+| GPU | TBD — H100 / H200 / B200 / B300 / RTX 6000 PRO (unconfirmed) |
+| Operating System | Linux x86_64 for Halo launches |
+| Dependencies | requirements.txt (schema/eval stubs) |
 
 ## 7. Installation
 
-Clone the repository:
-
 ```bash
-git clone [REPOSITORY_URL]
+git clone https://github.com/devnmahendra/halo-competition-submission
 cd halo-competition-submission
-```
-
-Create an environment:
-
-```bash
 python -m venv .venv
 source .venv/bin/activate
-```
-
-Install dependencies:
-
-```bash
 pip install -r requirements.txt
 pip install -e .
 ```
 
 ## 8. Reproduction
 
-The primary reproduction entry point is:
-
 ```bash
 bash reproduce.sh
 ```
 
-This workflow is intended to:
+Current workflow:
 
-1. Validate the execution environment.
-2. Load the documented configurations.
-3. Retrieve required public artifacts.
-4. Execute the required workload.
-5. Run evaluation and benchmarking.
-6. Generate reproducible results.
+1. Validate Python version.
+2. Import CDI schema.
+3. Confirm acceptance criteria stub file exists.
 
-Reproduction is tested from a clean checkout.
+It does **not** retrieve datasets, launch training, or print invented metrics.
 
 ## 9. Model and Dataset
 
 ### Model
 
-- HuggingFace: [Model URL]
-- Base Model: [Base Model]
-- Model Version: [Version]
-- License: [License]
+- HuggingFace: TBD (private while working; public only at final submit with approval)
+- Base Model: TBD (recommend Qwen3 family under `ft-hf`)
+- Model Version: TBD
+- License: Follows base model
 
 ### Dataset
 
-- HuggingFace: [Dataset URL]
-- Dataset Version: [Version]
-- Source: [Dataset Provenance]
-- License: [License]
-- Processing: [Preprocessing Method]
+- HuggingFace: TBD
+- Dataset Version: TBD
+- Source: Legitimate operational / documented sources only — no fabricated incidents in git
+- License: TBD per source
+- Processing: TBD (`dataset_code` path will be recorded in Halo manifest)
 
 ## 10. Evaluation and Results
 
@@ -177,25 +153,23 @@ Reproduction is tested from a clean checkout.
 
 | Metric | Baseline | Proposed | Improvement |
 |---|---:|---:|---:|
-| Execution Time | TBD | TBD | TBD |
-| Throughput | TBD | TBD | TBD |
-| Step Time | TBD | TBD | TBD |
-| Memory Usage | TBD | TBD | TBD |
+| Root-cause correctness | TBD | TBD | TBD |
+| Evidence grounding | TBD | TBD | TBD |
+| Unsupported claim rate | TBD | TBD | TBD |
+| Schema validity | TBD | TBD | TBD |
 | Evaluation Score | TBD | TBD | TBD |
 
-All results will be reported with their measurement conditions and evaluation methodology.
+No results are reported until baseline and independent evaluation runs complete.
 
 ### Evaluation Methodology
 
-[Describe test datasets, metrics, evaluation procedures and validation.]
+See `evals/acceptance_crashloop.yaml`. Halo judges will rerun a single `eval_command` on base vs fine-tuned model (3 seeds) once the official manifest is filled.
 
 ### Generalization and Limitations
 
-[Document fresh-item evaluation, failure cases and known limitations.]
+Held-out / fresh-item evaluation required. Slice limited to CrashLoopBackOff.
 
 ## 11. Trajectories and Experiment Records
-
-Execution trajectories are available in:
 
 ```text
 trajectories/
@@ -203,13 +177,9 @@ trajectories/
 └── final/
 ```
 
-These records document relevant execution steps, observations and outcomes.
-
-Sensitive information and credentials are excluded.
+Sensitive information and credentials are excluded. No archives attached in SETUP.
 
 ## 12. Benchmarking
-
-Baseline and proposed implementation benchmarks are organized in:
 
 ```text
 benchmarks/
@@ -218,27 +188,32 @@ benchmarks/
 └── reports/
 ```
 
-All performance comparisons should use documented hardware, software and workload conditions.
+Empty pending real measurements.
 
 ## 13. Security and Compliance
 
 - No credentials or secrets are committed.
-- Public HuggingFace artifacts are accessible.
-- Required trajectories are attached and sanitized.
-- Repository collaborators comply with competition requirements.
-- Third-party models and datasets are appropriately credited.
-- Reproduction instructions are documented.
+- No public HuggingFace artifacts claimed.
+- Trajectories will be scanned before attach.
+- Official Halo private copy stays private until results are out.
+- Fabricated data and invented GPU credits are forbidden.
 
 ## 14. Limitations
 
-[Document technical limitations, assumptions, unsupported configurations and future improvements.]
+- Official Halo `setup.sh` private copy / `work` branch / filled `base_commit` not verified from this worker.
+- Track ID, team name, and GPU credits path require human confirmation.
+- This staging repo alone is not a complete Halo submission.
 
 ## 15. Team
 
 | Contributor | Responsibility |
 |---|---|
-| [Name] | [Role] |
-| [Name] | [Role] |
+| TBD | Team lead / Halo setup |
+| CDI Orchestrator | Stage gates |
+| Data and Evaluation | Schema, datasets, evals |
+| Training | Halo SFT LoRA/QLoRA (after SETUP_VERIFIED) |
+| Independent Verification | Held-out scoring |
+| Release | Artifacts + human publish gate |
 
 ## 16. Acknowledgements
 
