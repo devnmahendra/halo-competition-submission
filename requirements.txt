@@ -1,0 +1,5 @@
+# Minimal deps for CDI schema/eval stubs only.
+# Training uses Halo (whitehalo) inside the official private Halo checkout — not this file.
+pydantic>=2.0,<3
+pyyaml>=6.0
+pytest>=8.0

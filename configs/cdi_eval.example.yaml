@@ -1,0 +1,10 @@
+# Example local eval settings — not executed in SETUP.
+# Fill paths only after legitimate datasets exist.
+
+slice: CrashLoopBackOff
+model_id: TBD  # e.g. Qwen/Qwen3-4B — human confirms track/model
+adapter_path: null
+eval_data: null
+seeds: [0, 1, 2]
+max_samples: null
+report_to: none

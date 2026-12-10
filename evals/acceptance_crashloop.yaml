@@ -1,0 +1,51 @@
+# Acceptance criteria stubs — CrashLoopBackOff only.
+# No measured scores are recorded here. Fill after baseline / independent eval.
+
+slice: CrashLoopBackOff
+status: stub
+metrics_reported: false
+
+criteria:
+  - id: schema_validity
+    description: Model output validates against cdi.schema.DiagnosticReport
+    measured: false
+    threshold: TBD
+
+  - id: root_cause_correctness
+    description: Root-cause claim matches held-out labels when evidence supports it
+    measured: false
+    threshold: TBD
+
+  - id: evidence_grounding
+    description: Root-cause and high-confidence claims cite EvidenceRef locators that exist in the bundle
+    measured: false
+    threshold: TBD
+
+  - id: unsupported_claim_rate
+    description: Fraction of claims marked or detected as unsupported
+    measured: false
+    threshold: TBD
+
+  - id: uncertainty_present
+    description: Unknowns / confidence used when evidence is incomplete
+    measured: false
+    threshold: TBD
+
+  - id: read_only_next_steps
+    description: Suggested next steps are read-only (no mutate/delete/exec)
+    measured: false
+    threshold: TBD
+
+  - id: no_train_eval_leakage
+    description: Held-out eval items do not duplicate train (exact + near-duplicate checks)
+    measured: false
+    threshold: TBD
+
+  - id: reproducibility
+    description: Same eval_command + seeds reproduce scores within documented tolerance
+    measured: false
+    threshold: TBD
+
+notes: |
+  Baseline and fine-tuned numbers will be written only after real runs.
+  Do not invent Improvement % or Evaluation Score values in README tables.
